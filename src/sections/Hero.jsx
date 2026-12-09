@@ -1,7 +1,14 @@
 import Button from '../components/Button'
 import { ArrowRight } from '../components/Icons'
+import MobileMenu from '../components/MobileMenu'
 
-const links = ['Equipment Hire', 'Maintenance', 'Transport', 'About', 'Fleet Available']
+const links = [
+  ['Equipment Hire', '#services'],
+  ['Maintenance', '#services'],
+  ['Transport', '#services'],
+  ['About', '#about'],
+  ['Fleet Available', '#fleet'],
+]
 const chips = ['Light Vehicles', 'Heavy Trucks', 'Earthmoving', 'Buses']
 
 // Timings mirror the Figma Motion intro (t=0 is when the hero image starts to fade in).
@@ -29,13 +36,18 @@ export default function Hero() {
             <img src="/images/logo.png" alt="Axis Hire" width="97" height="60" />
           </a>
           <ul className="nav__links">
-            {links.map((l) => (
-              <li key={l}>
-                <a href="#">{l}</a>
+            {links.map(([label, href]) => (
+              <li key={label}>
+                <a href={href}>{label}</a>
               </li>
             ))}
           </ul>
-          <Button href="#contact">Get a Quote</Button>
+          <div className="nav__actions">
+            <Button href="#contact" className="nav__quote">
+              Get a Quote
+            </Button>
+            <MobileMenu links={links} />
+          </div>
         </nav>
 
         <div className="hero__content">

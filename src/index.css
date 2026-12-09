@@ -1163,6 +1163,221 @@ input {
   color: var(--white);
 }
 
+/* ---------- mobile menu ---------- */
+
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.burger {
+  display: none;
+  position: relative;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  background: rgb(29 27 57 / 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  cursor: pointer;
+  transition: transform 0.25s var(--ease), border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.burger:hover {
+  border-color: rgb(255 255 255 / 0.6);
+}
+
+.burger:active {
+  transform: scale(0.96);
+}
+
+.burger span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 20px;
+  height: 1.6px;
+  margin-left: -10px;
+  border-radius: 2px;
+  background: var(--white);
+  transition: transform 0.45s var(--ease);
+}
+
+.burger span:first-child {
+  transform: translateY(-4px);
+}
+
+.burger span:last-child {
+  transform: translateY(4px);
+}
+
+.burger.is-open span:first-child {
+  transform: rotate(45deg);
+}
+
+.burger.is-open span:last-child {
+  transform: rotate(-45deg);
+}
+
+.mmenu {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--gutter) 32px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--navy);
+  color: var(--white);
+  visibility: hidden;
+}
+
+.mmenu__band {
+  position: absolute;
+  right: -220px;
+  bottom: -140px;
+  width: 560px;
+  height: 570px;
+  fill: rgb(248 195 64 / 0.16);
+  pointer-events: none;
+}
+
+.mmenu__top {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 96px;
+  flex-shrink: 0;
+}
+
+.mmenu__top .burger {
+  display: block;
+}
+
+.mmenu__nav {
+  position: relative;
+  margin-top: 16px;
+}
+
+.mmenu__nav li {
+  position: relative;
+}
+
+.mmenu__nav li:last-child {
+  border-bottom: 1px solid rgb(255 255 255 / 0.12);
+}
+
+.mmenu__rule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgb(255 255 255 / 0.12);
+}
+
+.mmenu__link {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding: 18px 0;
+}
+
+.mmenu__num {
+  width: 20px;
+  flex-shrink: 0;
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--yellow);
+}
+
+.mmenu__mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.mmenu__link-inner {
+  display: block;
+  font-size: clamp(32px, 8vw, 48px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  transition: color 0.25s ease;
+}
+
+.mmenu__link:hover .mmenu__link-inner,
+.mmenu__link:focus-visible .mmenu__link-inner {
+  color: var(--yellow);
+}
+
+.mmenu__foot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  margin-top: auto;
+  padding-top: 40px;
+}
+
+.mmenu__contact {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+.mmenu__contact div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mmenu__contact .label {
+  font-size: 11px;
+  line-height: 14px;
+  color: rgb(255 255 255 / 0.55);
+}
+
+.mmenu__contact dd {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 22px;
+  letter-spacing: -0.01em;
+}
+
+.mmenu__contact a:hover {
+  color: var(--yellow);
+}
+
+@media (max-width: 1024px) {
+  .burger {
+    display: block;
+  }
+  /* The quote button lives in the mobile menu instead. */
+  .nav__quote {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .mmenu__top {
+    height: 80px;
+  }
+  .burger {
+    width: 44px;
+    height: 44px;
+  }
+}
+
 /* ---------- responsive ---------- */
 
 @media (max-width: 1200px) {
